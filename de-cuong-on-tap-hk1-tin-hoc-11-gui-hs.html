@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Cuong On Tap HK1 Tin Hoc 11 Gửi HS</title>
+<style>
+  :root { --primary: #4f46e5; --bg: #f4f6fb; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; background: color-mix(in srgb, var(--primary) 12%, white); color: var(--primary); }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px 16px 80px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 12px; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.15s; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { filter: brightness(0.92); }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+  .input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; outline: none; }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent); }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .q-num { font-size: 12px; font-weight: 800; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, white); padding: 4px 10px; border-radius: 8px; }
+  .q-text { font-size: 15px; font-weight: 600; margin-bottom: 12px; white-space: pre-wrap; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid var(--border); margin-bottom: 8px; cursor: pointer; transition: 0.15s; background: #fff; }
+  .opt:hover { border-color: var(--primary); background: #f8fafc; }
+  .opt.selected { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, white); }
+  .opt.correct { border-color: #10b981; background: #ecfdf5; }
+  .opt.wrong { border-color: #ef4444; background: #fef2f2; }
+  .opt-letter { width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; color: #334155; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .opt.selected .opt-letter { background: var(--primary); color: #fff; }
+  .opt.correct .opt-letter { background: #10b981; color: #fff; }
+  .opt.wrong .opt-letter { background: #ef4444; color: #fff; }
+  .explain { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border-left: 3px solid var(--primary); font-size: 13px; color: #334155; }
+  .nav-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .nav-btn.done { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-btn.flag { border-color: #f59e0b; background: #fffbeb; color: #b45309; }
+  .progress-wrap { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s; }
+  .score-hero { text-align: center; padding: 24px 16px; }
+  .score-val { font-size: 48px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .hidden { display: none !important; }
+  .warn-banner { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 8px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-inner">
+      <div>
+        <div class="title" id="hdrTitle"></div>
+        <div style="font-size:12px;color:var(--muted)" id="hdrMeta"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge hidden" id="timerBadge">00:00</span>
+        <button class="btn btn-primary hidden" id="btnSubmitTop" type="button">Nộp bài</button>
+      </div>
+    </div>
+    <div class="header-inner" style="display:block;">
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="introView" class="card" style="text-align:center;max-width:520px;margin:28px auto;">
+      <h1 style="margin:0 0 8px;font-size:22px;" id="introTitle"></h1>
+      <p style="margin:0 0 20px;color:var(--muted);font-size:14px;" id="introInfo"></p>
+      <div id="studentFields" style="text-align:left;margin-bottom:16px;display:grid;gap:10px;">
+        <input class="input" id="studentName" type="text" placeholder="Họ và tên học sinh...">
+        <input class="input" id="studentClass" type="text" placeholder="Lớp / Nhóm...">
+      </div>
+      <button class="btn btn-primary" id="btnStart" type="button" style="width:100%;padding:13px;">Bắt đầu làm bài</button>
+    </div>
+
+    <div id="examView" class="hidden">
+      <div id="cheatBanner" class="warn-banner hidden"></div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">BẢNG CÂU HỎI</div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+      <div id="questionsWrap"></div>
+      <div style="text-align:center;margin-top:20px;">
+        <button class="btn btn-primary" id="btnSubmitBottom" type="button" style="padding:13px 32px;font-size:15px;">Nộp bài & Xem điểm</button>
+      </div>
+    </div>
+
+    <div id="resultView" class="hidden">
+      <div class="card score-hero">
+        <div style="font-size:13px;color:var(--muted);font-weight:600;" id="resultStudent"></div>
+        <div class="score-val" id="scoreVal">0</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">điểm / 10</div>
+        <div class="stats">
+          <div class="stat"><div style="font-size:20px;font-weight:800;color:#10b981;" id="statCorrect">0</div><div style="font-size:12px;color:var(--muted);">Câu đúng</div></div>
+          <div class="stat"><div style="font-size:20px;font-weight:800;color:#ef4444;" id="statWrong">0</div><div style="font-size:12px;color:var(--muted);">Câu sai</div></div>
+          <div class="stat"><div style="font-size:20px;font-weight:800;color:#64748b;" id="statSkip">0</div><div style="font-size:12px;color:var(--muted);">Chưa làm</div></div>
+        </div>
+        <div style="margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnRetry" type="button">Làm lại đề</button>
+        </div>
+      </div>
+      <div id="reviewWrap"></div>
+    </div>
+  </div>
+
+<script>
+const CFG = {"title":"De Cuong On Tap HK1 Tin Hoc 11 Gửi HS","duration":45,"theme":"#4f46e5","shuffleQ":false,"shuffleA":false,"showExplain":true,"requireInfo":true,"antiCheat":false,"questions":[{"id":1,"type":"mcq","question":"Trong hộp thư điện tử (như Gmail), chức năng Gắn nhãn (Label) có tác dụng chính là gì?","options":["Xóa vĩnh viễn các email rác.","Phân loại, sắp xếp và dễ dàng tìm kiếm lại các email theo chủ đề.","Chặn người gửi không cho gửi thư đến nữa.","Tự động trả lời email khi người dùng đi vắng."],"answer":1,"explanation":"Gắn nhãn giúp phân loại, sắp xếp và tìm lại email nhanh chóng."},{"id":2,"type":"mcq","question":"Để tìm kiếm tất cả các email có chứa tệp đính kèm trong hộp thư, toán tử tìm kiếm nào thường được sử dụng?","options":["has:attachment","from:attachment","subject:file","is:unread"],"answer":0,"explanation":"has:attachment lọc các email có tệp đính kèm."},{"id":3,"type":"mcq","question":"Toán tử from:gv@truong.edu.vn trong thanh tìm kiếm email dùng để lọc các thư có đặc điểm nào?","options":["Thư được gửi đến địa chỉ gv@truong.edu.vn.","Thư có tiêu đề chứa gv@truong.edu.vn.","Thư được gửi từ địa chỉ gv@truong.edu.vn.","Thư chưa đọc của gv@truong.edu.vn."],"answer":2,"explanation":"from: lọc thư được gửi đi từ một địa chỉ xác định."},{"id":4,"type":"mcq","question":"Trong ứng dụng email, tính năng nào cho phép tự động gắn nhãn, chuyển vào thư mục hoặc xóa email ngay khi thư vừa đến dựa trên các tiêu chí đặt trước?","options":["Chữ ký điện tử (Signature).","Bộ lọc (Filter).","Chuyển tiếp tự động (Forwarding).","Thư nháp (Drafts)."],"answer":1,"explanation":"Bộ lọc (Filter) tự động xử lí email đến theo tiêu chí."},{"id":5,"type":"mcq","question":"Minh là lớp trưởng, thường xuyên nhận nhiều email bài tập có tệp đính kèm từ các bạn trong lớp với tiêu đề chứa cụm từ \"Bai tap Tin 11\". Minh nên thiết lập bộ lọc (Filter) như thế nào để tự động gom các thư này vào nhãn \"Tin học 11\"?","options":["Chọn điều kiện Tiêu đề chứa \"Bai tap Tin 11\" và Có tệp đính kèm → hành động Áp dụng nhãn \"Tin học 11\".","Chọn điều kiện Từ địa chỉ \"Tin học 11\" → hành động Xóa thư ngay.","Đánh dấu tất cả thư là Spam rồi tạo nhãn mới.","Gửi lại một email mới cho chính mình kèm tiêu đề \"Tin học 11\"."],"answer":0,"explanation":"Tạo bộ lọc theo tiêu đề và tệp đính kèm để tự động gắn nhãn."},{"id":6,"type":"mcq","question":"Để tránh bị sót các thông báo quan trọng từ giáo viên chủ nhiệm (có địa chỉ gvcn@truong.edu.vn), em nên thiết lập quy tắc bộ lọc email nào sau đây?","options":["Lọc thư từ gvcn@truong.edu.vn → Đánh dấu là Spam.","Lọc thư từ gvcn@truong.edu.vn → Gắn dấu sao, không bao giờ chuyển vào thư rác và áp dụng nhãn \"Quan trọng\".","Xóa toàn bộ thư cũ trước khi đọc.","Chặn địa chỉ gvcn@truong.edu.vn để không nhận thư quảng cáo."],"answer":1,"explanation":"Gắn sao, không chuyển vào thư rác và gắn nhãn giúp tránh sót thư."},{"id":7,"type":"mcq","question":"Hình thức lừa đảo nào dưới đây phổ biến nhất khi kẻ xấu chiếm quyền điều khiển (hack) tài khoản Zalo, Facebook của người quen?","options":["Nhắn tin chúc mừng năm mới kèm hình ảnh.","Nhắn tin mượn tiền khẩn cấp với lý do bị kẹt, tai nạn hoặc nhờ chuyển hộ.","Mời tham gia nhóm học tập môn Tin học.","Gửi lời mời kết bạn lại."],"answer":1,"explanation":"Kẻ xấu hack nick thường nhắn tin mượn tiền khẩn cấp."},{"id":8,"type":"mcq","question":"Dấu hiệu nào sau đây cảnh báo một tin nhắn trên mạng có khả năng là lừa đảo trúng thưởng?","options":["Yêu cầu cung cấp mã OTP hoặc chuyển trước một khoản \"phí nhận thưởng\".","Gửi từ fanpage chính thức có dấu tích xanh của nhãn hàng.","Thông báo giải thưởng không yêu cầu bất kỳ thông tin ngân hàng nào.","Có đường link dẫn trực tiếp về trang web chính thức của nhà trường."],"answer":0,"explanation":"Trúng thưởng thật không bao giờ đòi mã OTP hay phí nhận thưởng trước."},{"id":9,"type":"mcq","question":"Mạo danh cơ quan chức năng (công an, viện kiểm sát...) gọi điện đe dọa người dân liên quan đến vụ án để yêu cầu chuyển tiền vào \"tài khoản tạm giữ\" là hành vi gì?","options":["Hỗ trợ điều tra từ xa hợp pháp.","Tuyên truyền pháp luật trên không gian mạng.","Lừa đảo chiếm đoạt tài sản qua không gian mạng.","Bảo vệ an ninh mạng."],"answer":2,"explanation":"Cơ quan chức năng không làm việc hay đòi chuyển tiền qua điện thoại."},{"id":10,"type":"mcq","question":"Theo nguyên tắc ứng xử an toàn trên mạng khi gặp tin nhắn khẩn cấp đòi chuyển tiền, bước đầu tiên cần thực hiện là gì?","options":["Chuyển ngay một nửa số tiền để thăm dò.","Chậm lại – bình tĩnh, không hành động vội vàng theo áp lực của kẻ gian.","Chia sẻ tin nhắn lên mạng xã hội.","Cung cấp mật khẩu để bên kia tự kiểm tra."],"answer":1,"explanation":"Bước đầu tiên là Chậm lại để giữ bình tĩnh, không làm theo vội."},{"id":11,"type":"mcq","question":"Vì sao người dùng cần thiết lập quyền riêng tư (như chế độ Bạn bè hoặc Chỉ mình tôi) cho các bài viết có chứa thông tin cá nhân trên mạng xã hội?","options":["Để bài viết có nhiều lượt thích hơn.","Để hạn chế người lạ thu thập dữ liệu cá nhân (số điện thoại, địa chỉ, lịch trình) nhằm mục đích xấu hoặc giả mạo.","Để mạng xã hội không bị lỗi kết nối.","Để tiết kiệm dung lượng bộ nhớ điện thoại."],"answer":1,"explanation":"Ngăn người lạ thu thập dữ liệu cá nhân để giả mạo, lừa đảo."},{"id":12,"type":"mcq","question":"Khi đăng tải hình ảnh chụp chung với bạn bè lên mạng xã hội, hành động nào thể hiện sự tôn trọng quyền riêng tư?","options":["Đăng công khai ngay mà không cần thông báo.","Chỉnh sửa ảnh dìm hàng bạn rồi gắn thẻ công khai.","Hỏi ý kiến bạn trước khi đăng tải và cân nhắc chế độ hiển thị phù hợp.","Gắn thẻ tất cả người lạ vào bức ảnh."],"answer":2,"explanation":"Tôn trọng quyền riêng tư của người xuất hiện trong ảnh."},{"id":13,"type":"mcq","question":"Lan nhận được tin nhắn Facebook từ tài khoản của người bạn thân nói rằng đang bị hỏng xe và nhờ chuyển gấp 500.000 đồng vào một tài khoản ngân hàng mang tên người lạ. Cách xử lý đúng nhất của Lan là gì?","options":["Chuyển tiền ngay vì là bạn thân.","Nhắn tin hỏi lại trên chính khung chat Facebook đó: \"Có phải bạn không?\".","Gọi điện thoại trực tiếp qua số di động hoặc hỏi người thân để xác minh thông tin trước khi quyết định.","Chụp màn hình và đăng lên nhóm lớp để hỏi."],"answer":2,"explanation":"Gọi điện thoại trực tiếp hoặc hỏi người thân để xác minh."},{"id":14,"type":"mcq","question":"Một tin nhắn SMS báo tài khoản ngân hàng của gia đình bị khóa, yêu cầu nhấn vào đường link lạ và nhập mật khẩu cùng mã OTP để mở khóa. Cách xử lý an toàn nhất là gì?","options":["Nhập thông tin ngay để không bị khóa tài khoản.","Chuyển tiếp tin nhắn cho bạn bè làm theo.","Không nhấn vào link, bỏ qua tin nhắn và liên hệ tổng đài chính thức của ngân hàng nếu cần kiểm tra.","Gọi lại số điện thoại lạ vừa nhắn tin để cung cấp mã OTP."],"answer":2,"explanation":"Không nhấn link lạ, liên hệ kênh chính thức của ngân hàng."},{"id":15,"type":"mcq","question":"Trong quản lí thông tin của một tổ chức, việc thêm mới, chỉnh sửa hoặc xóa bỏ các bản ghi không còn phù hợp thuộc công việc nào?","options":["Thu thập dữ liệu.","Cập nhật dữ liệu.","Kết xuất báo cáo.","Sao lưu dữ liệu."],"answer":1,"explanation":"Thêm, sửa, xóa bản ghi là thao tác cập nhật dữ liệu."},{"id":16,"type":"mcq","question":"Công việc nào sau đây thuộc nhóm khai thác thông tin trong một bài toán quản lí học sinh?","options":["Nhập danh sách học sinh đầu năm học.","Sửa lại số điện thoại phụ huynh khi đổi số.","Tìm kiếm danh sách học sinh có điểm trung bình môn Tin từ 8,0 trở lên.","Lưu tệp danh sách học sinh vào ổ đĩa."],"answer":2,"explanation":"Tìm kiếm, lọc danh sách là hoạt động khai thác thông tin."},{"id":17,"type":"mcq","question":"Việc tổng hợp điểm trung bình, đếm số lượng học sinh giỏi, khá, đạt để lập bảng tổng kết cuối kì là hoạt động gì?","options":["Thu thập dữ liệu.","Xóa dữ liệu.","Lưu trữ dữ liệu.","Kết xuất thông tin / báo cáo."],"answer":3,"explanation":"Tổng hợp, thống kê để tạo bảng tổng kết là kết xuất báo cáo."},{"id":18,"type":"mcq","question":"Phát biểu nào sau đây phân biệt đúng giữa dữ liệu và thông tin?","options":["Dữ liệu và thông tin là hai khái niệm hoàn toàn giống nhau.","Dữ liệu là các con số, kí tự thô được lưu trữ; thông tin là kết quả có ý nghĩa sau khi xử lí, phân tích dữ liệu.","Thông tin là dữ liệu chưa qua xử lí, còn dữ liệu là kết quả báo cáo.","Dữ liệu chỉ tồn tại trên máy tính, còn thông tin chỉ tồn tại trên giấy."],"answer":1,"explanation":"Dữ liệu là dạng thô; thông tin là dữ liệu đã qua xử lí, có ý nghĩa."},{"id":19,"type":"mcq","question":"Trong bài toán quản lí thư viện trường học, ngày \"15/12/2026\" đứng riêng lẻ chưa gắn với ngữ cảnh nào được gọi là gì?","options":["Thông tin.","Dữ liệu.","Báo cáo.","Hệ cơ sở dữ liệu."],"answer":1,"explanation":"\"15/12/2026\" đứng riêng lẻ chưa có ngữ cảnh là dữ liệu."},{"id":20,"type":"mcq","question":"Hạn chế lớn nhất của việc lưu trữ dữ liệu quản lí bán hàng nông sản tại địa phương bằng các tệp văn bản rời rạc (Word, Notepad) so với hệ CSDL là gì?","options":["Không thể in ra giấy được.","Khó đảm bảo tính nhất quán, dễ trùng lặp dữ liệu và khó tìm kiếm, tổng hợp khi dữ liệu lớn.","Không thể gõ được tiếng Việt.","Chiếm quá ít dung lượng bộ nhớ."],"answer":1,"explanation":"Tệp văn bản rời rạc dễ trùng lặp, không nhất quán và khó tổng hợp."},{"id":21,"type":"mcq","question":"Một cửa hàng sách địa phương muốn quản lí hoạt động bán sách trên máy tính. Tập hợp các đối tượng chính nào sau đây cần được tổ chức lưu trữ dữ liệu?","options":["Tên cửa hàng, màu sơn tường, diện tích phòng.","Sách (đầu sách), Khách hàng và Hóa đơn bán hàng.","Thời tiết trong ngày và số lượng xe đi qua đường.","Danh sách học sinh tất cả các trường trong huyện."],"answer":1,"explanation":"Cửa hàng sách cần quản lí Sách, Khách hàng và Hóa đơn bán hàng."},{"id":22,"type":"mcq","question":"Cơ sở dữ liệu (CSDL) là gì?","options":["Một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.","Một phần mềm soạn thảo văn bản.","Một thiết bị phần cứng dùng để kết nối mạng.","Tập hợp các tệp hình ảnh không liên quan trên ổ cứng."],"answer":0,"explanation":"Khái niệm CSDL: tập dữ liệu liên quan, lưu trữ có tổ chức trên máy tính."},{"id":23,"type":"mcq","question":"Tính chất nào của CSDL đảm bảo rằng dữ liệu được lưu trữ phải chính xác, hợp lí và tuân thủ các quy định thực tế (ví dụ: điểm số phải từ 0 đến 10)?","options":["Tính độc lập dữ liệu.","Tính toàn vẹn dữ liệu.","Tính đa dạng dữ liệu.","Tính phân tán dữ liệu."],"answer":1,"explanation":"Tính toàn vẹn đảm bảo dữ liệu đúng ràng buộc thực tế (điểm 0–10)."},{"id":24,"type":"mcq","question":"Yêu cầu đảm bảo dữ liệu không bị người không có thẩm quyền xem hoặc sửa đổi trái phép thuộc thuộc tính nào của CSDL?","options":["Tính bảo mật và an toàn dữ liệu.","Tính toàn vẹn dữ liệu.","Tính không dư thừa.","Tính độc lập."],"answer":0,"explanation":"Ngăn chặn truy cập/sửa đổi trái phép là bảo mật và an toàn dữ liệu."},{"id":25,"type":"mcq","question":"Khi lưu thông tin học sinh ở hai nơi khác nhau (danh sách lớp và bảng điểm), nếu học sinh chuyển lớp mà chỉ sửa ở danh sách lớp thì dẫn đến vi phạm yêu cầu nào?","options":["Tính bảo mật.","Tính nhất quán dữ liệu.","Tính độc lập.","Tính dễ sử dụng."],"answer":1,"explanation":"Hai nơi lưu thông tin khác nhau cho cùng 1 người gây mất nhất quán."},{"id":26,"type":"mcq","question":"Tại sao trong hệ CSDL cần hạn chế tối đa sự dư thừa (lặp lại) dữ liệu?","options":["Vì máy tính không thể lưu được hai dữ liệu giống nhau.","Để tiết kiệm không gian lưu trữ và tránh mâu thuẫn, không nhất quán khi cập nhật dữ liệu.","Để người dùng không thể tìm kiếm được dữ liệu.","Để giảm tốc độ xử lí của phần mềm."],"answer":1,"explanation":"Hạn chế dư thừa giúp tiết kiệm bộ nhớ và tránh mâu thuẫn khi cập nhật."},{"id":27,"type":"mcq","question":"Nếu dữ liệu được lưu trong tệp văn bản thuần túy phụ thuộc chặt chẽ vào chương trình, khi thay đổi dấu ngăn cách từ dấu phẩy sang dấu chấm phẩy trong tệp dữ liệu thì điều gì sẽ xảy ra?","options":["Không có ảnh hưởng gì đến phần mềm.","Phần mềm tự động hiểu và hoạt động bình thường.","Các mô đun phần mềm liên quan đọc tệp dữ liệu đó bắt buộc phải chỉnh sửa lại mã lệnh.","Toàn bộ máy tính sẽ bị tắt nguồn."],"answer":2,"explanation":"Do chương trình phụ thuộc vào cấu trúc tệp nên phải sửa mã lệnh đọc tệp."},{"id":28,"type":"mcq","question":"Tính chia sẻ dữ liệu trong hệ CSDL có ý nghĩa gì?","options":["Mọi người dùng trên Internet đều có quyền sửa đổi dữ liệu.","Nhiều người dùng và ứng dụng khác nhau có thể cùng khai thác chung một CSDL theo đúng quyền hạn được cấp.","Dữ liệu chỉ được lưu trên một máy tính duy nhất và không ai khác xem được.","Tự động đăng tải dữ liệu lên mạng xã hội."],"answer":1,"explanation":"Nhiều người/ứng dụng cùng khai thác chung dữ liệu theo phân quyền."},{"id":29,"type":"mcq","question":"Hệ quản trị cơ sở dữ liệu (DBMS) là gì?","options":["Một thiết bị lưu trữ ngoài như USB, ổ cứng di động.","Bộ phần mềm chuyên dụng cung cấp phương thức để lưu trữ, cập nhật, truy xuất, bảo mật và an toàn dữ liệu của CSDL.","Một hệ điều hành máy tính.","Một ngôn ngữ lập trình bậc cao như Python."],"answer":1,"explanation":"Định nghĩa chuẩn về hệ QTCSDL (DBMS)."},{"id":30,"type":"mcq","question":"Nhóm chức năng nào của hệ QTCSDL cho phép người dùng khai báo CSDL, tạo lập, sửa đổi kiến trúc bên trong và cài đặt các ràng buộc toàn vẹn?","options":["Nhóm chức năng định nghĩa dữ liệu.","Nhóm chức năng cập nhật dữ liệu.","Nhóm chức năng truy xuất dữ liệu.","Nhóm chức năng sao lưu dự phòng."],"answer":0,"explanation":"Khai báo, tạo lập cấu trúc và ràng buộc thuộc định nghĩa dữ liệu."},{"id":31,"type":"mcq","question":"Hệ CSDL mà toàn bộ dữ liệu được lưu trữ tập trung trên một máy tính (hoặc cụm máy chủ tại một địa điểm duy nhất) gọi là gì?","options":["Hệ CSDL phân tán.","Hệ CSDL tập trung.","Hệ CSDL đám mây.","Hệ CSDL cá nhân."],"answer":1,"explanation":"Lưu trữ tại một máy/cụm máy chủ duy nhất là hệ CSDL tập trung."},{"id":32,"type":"mcq","question":"Chức năng sao lưu dự phòng (backup) của hệ QTCSDL giúp giải quyết vấn đề nào?","options":["Đề phòng các sự cố gây mất dữ liệu và khôi phục dữ liệu khi cần thiết.","Ngăn chặn người dùng đọc dữ liệu.","Giảm kích thước màn hình hiển thị.","Tự động sửa lỗi chính tả trong dữ liệu."],"answer":0,"explanation":"Sao lưu dự phòng (backup) giúp khôi phục dữ liệu khi gặp sự cố."},{"id":33,"type":"mcq","question":"Điểm khác biệt cơ bản giữa CSDL và hệ quản trị CSDL (DBMS) là gì?","options":["CSDL là phần mềm còn DBMS là tập dữ liệu.","CSDL là tập hợp dữ liệu được lưu trữ có tổ chức; DBMS là phần mềm dùng để tạo lập, quản lí và khai thác CSDL đó.","Hai khái niệm này hoàn toàn giống nhau.","CSDL chỉ dùng trên điện thoại, DBMS chỉ dùng trên máy chủ."],"answer":1,"explanation":"CSDL là dữ liệu có tổ chức; DBMS là phần mềm quản lí/khai thác CSDL."},{"id":34,"type":"mcq","question":"Một cửa hàng tạp hóa nhỏ tại địa phương chỉ có 1 máy tính bán hàng tại quầy và nhu cầu quản lí đơn giản. Mô hình hệ CSDL nào phù hợp nhất?","options":["Hệ CSDL phân tán toàn cầu.","Hệ CSDL tập trung.","Hệ CSDL đa trung tâm.","Không cần lưu trữ bất kì dữ liệu nào."],"answer":1,"explanation":"Cửa hàng nhỏ 1 máy tính chỉ cần hệ CSDL tập trung đơn giản."},{"id":35,"type":"mcq","question":"Trong mô hình CSDL quan hệ, mỗi bảng (table) còn được gọi là gì?","options":["Một thuộc tính.","Một quan hệ (relation).","Một bản ghi.","Một miền giá trị."],"answer":1,"explanation":"Trong mô hình quan hệ, bảng còn gọi là quan hệ."},{"id":36,"type":"mcq","question":"Trong bảng HOCSINH(MaHS, HoTen, NgaySinh, Lop), mỗi cột (như HoTen, NgaySinh) đại diện cho thành phần nào?","options":["Bản ghi (bộ).","Khóa ngoài.","Thuộc tính (trường).","Quan hệ."],"answer":2,"explanation":"Mỗi cột là một thuộc tính (trường) của bảng."},{"id":37,"type":"mcq","question":"Vai trò chính của Khóa chính (Primary Key) trong một bảng dữ liệu là gì?","options":["Dùng để trang trí cho bảng đẹp hơn.","Định danh duy nhất mỗi bản ghi (hàng) trong bảng, không để trùng lặp và không được để trống (NULL).","Dùng để tính tổng các cột số.","Dùng để mã hóa mật khẩu người dùng."],"answer":1,"explanation":"Khóa chính định danh duy nhất mỗi bản ghi, không trùng, không rỗng."},{"id":38,"type":"mcq","question":"Vì sao trong CSDL quan hệ người ta thường chia dữ liệu thành nhiều bảng nhỏ có liên kết với nhau thay vì gom tất cả vào một bảng lớn duy nhất?","options":["Để phần mềm chạy chậm hơn.","Để giảm thiểu dư thừa dữ liệu, tránh lỗi khi thêm/sửa/xóa và đảm bảo tính nhất quán.","Vì một bảng không được phép có quá 3 cột.","Để người dùng khó xem dữ liệu hơn."],"answer":1,"explanation":"Chia nhiều bảng giảm dư thừa dữ liệu và tránh lỗi khi cập nhật."},{"id":39,"type":"mcq","question":"Khóa ngoài (Foreign Key) trong CSDL quan hệ dùng để làm gì?","options":["Đóng cửa sổ phần mềm.","Thiết lập mối liên kết giữa dữ liệu của hai bảng với nhau.","Ngăn không cho ai xem bảng dữ liệu.","Xóa toàn bộ dữ liệu trong bảng."],"answer":1,"explanation":"Khóa ngoài tạo mối liên kết giữa các bảng."},{"id":40,"type":"mcq","question":"Cho hai bảng: LOP(MaLop, TenLop, GVCN) và HOCSINH(MaHS, HoTen, NgaySinh, MaLop). Thuộc tính nào là khóa ngoài trong bảng HOCSINH tham chiếu đến bảng LOP?","options":["MaHS","HoTen","MaLop","GVCN"],"answer":2,"explanation":"MaLop trong HOCSINH tham chiếu đến khóa chính MaLop của LOP."},{"id":41,"type":"tf","question":"Lan nhận được một cuộc gọi từ số lạ tự xưng là nhân viên bưu điện, thông báo Lan có một bưu kiện chứa hàng cấm và nối máy cho \"công an\" để làm việc online.\na) Đây là một trong những hình thức mạo danh cơ quan chức năng phổ biến để lừa đảo.","options":["Đúng","Sai"],"answer":0,"explanation":"Đây là hình thức lừa đảo mạo danh phổ biến."},{"id":42,"type":"tf","question":"Lan nhận được một cuộc gọi từ số lạ tự xưng là nhân viên bưu điện, thông báo Lan có một bưu kiện chứa hàng cấm và nối máy cho \"công an\" để làm việc online.\nb) Lan nên nhanh chóng chuyển tiền vào tài khoản do người đó cung cấp để chứng minh mình vô tội.","options":["Đúng","Sai"],"answer":1,"explanation":"Tuyệt đối không chuyển tiền theo yêu cầu qua điện thoại."},{"id":43,"type":"tf","question":"Lan nhận được một cuộc gọi từ số lạ tự xưng là nhân viên bưu điện, thông báo Lan có một bưu kiện chứa hàng cấm và nối máy cho \"công an\" để làm việc online.\nc) Việc giữ thái độ bình tĩnh, không làm theo hướng dẫn qua điện thoại thể hiện nguyên tắc \"Chậm lại\".","options":["Đúng","Sai"],"answer":0,"explanation":"Bình tĩnh không làm theo là thể hiện nguyên tắc Chậm lại."},{"id":44,"type":"tf","question":"Lan nhận được một cuộc gọi từ số lạ tự xưng là nhân viên bưu điện, thông báo Lan có một bưu kiện chứa hàng cấm và nối máy cho \"công an\" để làm việc online.\nd) Lan có thể cúp máy và báo ngay cho bố mẹ hoặc đến cơ quan công an địa phương nếu cần xác minh.","options":["Đúng","Sai"],"answer":0,"explanation":"Nên báo người thân hoặc cơ quan công an để xác minh."},{"id":45,"type":"tf","question":"Tài khoản Zalo của Minh bất ngờ nhắn tin cho Tuấn mượn 1 triệu đồng và gửi mã QR ngân hàng mang tên một người lạ.\na) Đây có thể là dấu hiệu tài khoản của Minh đã bị kẻ xấu chiếm quyền điều khiển.","options":["Đúng","Sai"],"answer":0,"explanation":"Tin nhắn mượn tiền lạ là dấu hiệu tài khoản bị chiếm đoạt."},{"id":46,"type":"tf","question":"Tài khoản Zalo của Minh bất ngờ nhắn tin cho Tuấn mượn 1 triệu đồng và gửi mã QR ngân hàng mang tên một người lạ.\nb) Tuấn nên quét mã QR chuyển tiền ngay để giúp bạn lúc khó khăn.","options":["Đúng","Sai"],"answer":1,"explanation":"Phải xác minh trực tiếp trước khi chuyển tiền."},{"id":47,"type":"tf","question":"Tài khoản Zalo của Minh bất ngờ nhắn tin cho Tuấn mượn 1 triệu đồng và gửi mã QR ngân hàng mang tên một người lạ.\nc) Tuấn cần gọi điện trực tiếp vào số điện thoại của Minh để kiểm tra ngay thông tin.","options":["Đúng","Sai"],"answer":0,"explanation":"Gọi điện thoại trực tiếp để kiểm tra."},{"id":48,"type":"tf","question":"Tài khoản Zalo của Minh bất ngờ nhắn tin cho Tuấn mượn 1 triệu đồng và gửi mã QR ngân hàng mang tên một người lạ.\nd) Tuấn nên cảnh báo cho các bạn khác trong nhóm lớp biết về khả năng tài khoản Minh bị hack.","options":["Đúng","Sai"],"answer":0,"explanation":"Cảnh báo lớp để tránh người khác bị lừa."},{"id":49,"type":"tf","question":"Bàn về việc bảo vệ quyền riêng tư và văn hóa ứng xử trên mạng xã hội của học sinh:\na) Đặt chế độ \"Bạn bè\" giúp kiểm soát ai có thể xem các bài đăng cá nhân của mình.","options":["Đúng","Sai"],"answer":0,"explanation":"Chế độ Bạn bè giúp giới hạn đối tượng xem."},{"id":50,"type":"tf","question":"Bàn về việc bảo vệ quyền riêng tư và văn hóa ứng xử trên mạng xã hội của học sinh:\nb) Mọi thông tin đăng lên mạng xã hội đều có thể dễ dàng xóa sạch hoàn toàn mà không ai kịp lưu lại.","options":["Đúng","Sai"],"answer":1,"explanation":"Người khác có thể đã chụp màn hình hoặc lưu lại thông tin."},{"id":51,"type":"tf","question":"Bàn về việc bảo vệ quyền riêng tư và văn hóa ứng xử trên mạng xã hội của học sinh:\nc) Tôn trọng người khác trên mạng nghĩa là không sử dụng lời lẽ xúc phạm, bôi nhọ hay phát tán tin giả.","options":["Đúng","Sai"],"answer":0,"explanation":"Ứng xử văn minh là không bôi nhọ, phát tán tin giả."},{"id":52,"type":"tf","question":"Bàn về việc bảo vệ quyền riêng tư và văn hóa ứng xử trên mạng xã hội của học sinh:\nd) Việc bật xác thực hai yếu tố (2FA) giúp tăng cường bảo mật cho tài khoản mạng xã hội.","options":["Đúng","Sai"],"answer":0,"explanation":"2FA tăng cường an toàn tài khoản."},{"id":53,"type":"tf","question":"Trường THPT A quản lí danh sách học sinh và điểm thi học kì trên máy tính.\na) Việc ghi chép họ tên, ngày sinh học sinh vào hệ thống là công việc thu thập và cập nhật dữ liệu.","options":["Đúng","Sai"],"answer":0,"explanation":"Ghi thông tin học sinh là thu thập và cập nhật dữ liệu."},{"id":54,"type":"tf","question":"Trường THPT A quản lí danh sách học sinh và điểm thi học kì trên máy tính.\nb) Lập danh sách học sinh đạt danh hiệu Học sinh Giỏi là hoạt động khai thác thông tin.","options":["Đúng","Sai"],"answer":0,"explanation":"Lập danh sách lọc theo tiêu chí là khai thác thông tin."},{"id":55,"type":"tf","question":"Trường THPT A quản lí danh sách học sinh và điểm thi học kì trên máy tính.\nc) Dữ liệu thô là những con số điểm đã được phân tích thành biểu đồ báo cáo.","options":["Đúng","Sai"],"answer":1,"explanation":"Biểu đồ báo cáo là thông tin đã xử lí, không phải dữ liệu thô."},{"id":56,"type":"tf","question":"Trường THPT A quản lí danh sách học sinh và điểm thi học kì trên máy tính.\nd) Sử dụng CSDL giúp nhà trường dễ dàng tìm kiếm và tổng hợp điểm nhanh chóng hơn so với sổ điểm giấy.","options":["Đúng","Sai"],"answer":0,"explanation":"CSDL giúp tìm kiếm và tổng hợp nhanh chóng hơn."},{"id":57,"type":"tf","question":"Một thư viện trường học muốn số hóa việc quản lí mượn – trả sách.\na) Các đối tượng chính cần quản lí gồm: Sách, Học sinh (Người mượn) và Phiếu mượn trả.","options":["Đúng","Sai"],"answer":0,"explanation":"Ba đối tượng chính là Sách, Học sinh và Phiếu mượn."},{"id":58,"type":"tf","question":"Một thư viện trường học muốn số hóa việc quản lí mượn – trả sách.\nb) \"Nguyễn Văn An\" đứng riêng lẻ là một ví dụ về thông tin tổng hợp từ báo cáo.","options":["Đúng","Sai"],"answer":1,"explanation":"\"Nguyễn Văn An\" đứng riêng lẻ là dữ liệu thô."},{"id":59,"type":"tf","question":"Một thư viện trường học muốn số hóa việc quản lí mượn – trả sách.\nc) Việc tìm xem cuốn sách \"Tin học 11\" hiện còn bao nhiêu bản trên kệ là hoạt động tìm kiếm thông tin.","options":["Đúng","Sai"],"answer":0,"explanation":"Tra cứu số lượng là tìm kiếm thông tin."},{"id":60,"type":"tf","question":"Một thư viện trường học muốn số hóa việc quản lí mượn – trả sách.\nd) Chuyển từ ghi sổ mượn tay sang quản lí bằng phần mềm CSDL giúp giảm sai sót và tiết kiệm thời gian.","options":["Đúng","Sai"],"answer":0,"explanation":"Phần mềm CSDL giảm sai sót và tiết kiệm thời gian."},{"id":61,"type":"tf","question":"Cửa hàng vật tư nông nghiệp địa phương lưu trữ thông tin về mặt hàng và hóa đơn bán hàng.\na) Dữ liệu cần quản lí bao gồm thông tin về mặt hàng (tên hàng, đơn vị tính, giá bán) và giao dịch bán hàng.","options":["Đúng","Sai"],"answer":0,"explanation":"Đó là các dữ liệu cơ bản cần lưu trữ."},{"id":62,"type":"tf","question":"Cửa hàng vật tư nông nghiệp địa phương lưu trữ thông tin về mặt hàng và hóa đơn bán hàng.\nb) Việc sửa lại giá bán của một mặt hàng khi nhà sản xuất điều chỉnh là thao tác cập nhật dữ liệu.","options":["Đúng","Sai"],"answer":0,"explanation":"Sửa thông tin giá bán là thao tác cập nhật dữ liệu."},{"id":63,"type":"tf","question":"Cửa hàng vật tư nông nghiệp địa phương lưu trữ thông tin về mặt hàng và hóa đơn bán hàng.\nc) Nếu lưu mỗi tháng bán hàng vào một tệp văn bản Word riêng biệt thì việc thống kê cả năm rất dễ dàng và tự động.","options":["Đúng","Sai"],"answer":1,"explanation":"Các tệp Word riêng lẻ rất khó thống kê tự động cả năm."},{"id":64,"type":"tf","question":"Cửa hàng vật tư nông nghiệp địa phương lưu trữ thông tin về mặt hàng và hóa đơn bán hàng.\nd) Thông tin doanh thu theo quý giúp chủ cửa hàng đưa ra quyết định nhập thêm hàng bán chạy.","options":["Đúng","Sai"],"answer":0,"explanation":"Báo cáo doanh thu phục vụ việc quản lí và ra quyết định."},{"id":65,"type":"tf","question":"Xét các yêu cầu cơ bản đối với một hệ CSDL:\na) Tính toàn vẹn đảm bảo dữ liệu luôn đúng với các ràng buộc hợp lí (ví dụ: tuổi học sinh lớp 11 không thể là -5).","options":["Đúng","Sai"],"answer":0,"explanation":"Tính toàn vẹn đảm bảo dữ liệu đúng với ràng buộc hợp lí."},{"id":66,"type":"tf","question":"Xét các yêu cầu cơ bản đối với một hệ CSDL:\nb) Tính nhất quán đảm bảo cùng một thông tin lưu ở nhiều nơi không bị mâu thuẫn nhau.","options":["Đúng","Sai"],"answer":0,"explanation":"Tính nhất quán tránh mâu thuẫn dữ liệu."},{"id":67,"type":"tf","question":"Xét các yêu cầu cơ bản đối với một hệ CSDL:\nc) Tính độc lập dữ liệu nghĩa là mỗi khi đổi cấu trúc tệp lưu trữ thì bắt buộc phải viết lại toàn bộ phần mềm.","options":["Đúng","Sai"],"answer":1,"explanation":"Tính độc lập giúp không phải viết lại chương trình khi cấu trúc tệp thay đổi."},{"id":68,"type":"tf","question":"Xét các yêu cầu cơ bản đối với một hệ CSDL:\nd) Hệ CSDL phải đảm bảo an toàn và bảo mật dữ liệu trước sự truy cập trái phép.","options":["Đúng","Sai"],"answer":0,"explanation":"Hệ CSDL cần đảm bảo an toàn và bảo mật."},{"id":69,"type":"tf","question":"Một bảng điểm lớp học ghi cột MaHS, HoTen, NgaySinh, DiemTin.\na) Nếu học sinh có mã HS01 bị nhập nhầm 2 lần với 2 ngày sinh khác nhau thì vi phạm tính nhất quán dữ liệu.","options":["Đúng","Sai"],"answer":0,"explanation":"Mâu thuẫn thông tin ngày sinh của HS01 vi phạm tính nhất quán."},{"id":70,"type":"tf","question":"Một bảng điểm lớp học ghi cột MaHS, HoTen, NgaySinh, DiemTin.\nb) Nếu cột DiemTin xuất hiện giá trị 15 (trên thang điểm 10) thì vi phạm tính toàn vẹn dữ liệu.","options":["Đúng","Sai"],"answer":0,"explanation":"Điểm vượt quá thang điểm vi phạm tính toàn vẹn."},{"id":71,"type":"tf","question":"Một bảng điểm lớp học ghi cột MaHS, HoTen, NgaySinh, DiemTin.\nc) Dư thừa dữ liệu luôn tốt vì giúp đảm bảo không bao giờ mất dữ liệu.","options":["Đúng","Sai"],"answer":1,"explanation":"Dư thừa dữ liệu tốn bộ nhớ và dễ gây mất nhất quán khi cập nhật."},{"id":72,"type":"tf","question":"Một bảng điểm lớp học ghi cột MaHS, HoTen, NgaySinh, DiemTin.\nd) Tách riêng thông tin cá nhân học sinh và bảng điểm giúp giảm bớt sự lặp lại dữ liệu.","options":["Đúng","Sai"],"answer":0,"explanation":"Tách bảng giảm trùng lặp dữ liệu."},{"id":73,"type":"tf","question":"Đánh giá một bảng quản lí mượn sách có các cột: SoPhieu, MaSach, TenSach, TenNguoiMuon, NgayMuon.\na) Nếu một người mượn 5 cuốn sách thì tên người đó bị lặp lại 5 lần, gây dư thừa dữ liệu.","options":["Đúng","Sai"],"answer":0,"explanation":"Lặp tên người mượn gây dư thừa dữ liệu."},{"id":74,"type":"tf","question":"Đánh giá một bảng quản lí mượn sách có các cột: SoPhieu, MaSach, TenSach, TenNguoiMuon, NgayMuon.\nb) Nếu đổi tên sách thì phải sửa ở tất cả các dòng có cuốn sách đó, rất dễ gây không nhất quán nếu sửa thiếu.","options":["Đúng","Sai"],"answer":0,"explanation":"Sửa ở nhiều dòng dễ sót gây không nhất quán."},{"id":75,"type":"tf","question":"Đánh giá một bảng quản lí mượn sách có các cột: SoPhieu, MaSach, TenSach, TenNguoiMuon, NgayMuon.\nc) Đây là thiết kế tối ưu nhất, không có điểm bất hợp lí nào.","options":["Đúng","Sai"],"answer":1,"explanation":"Thiết kế gom chung 1 bảng gây dư thừa và lỗi cập nhật."},{"id":76,"type":"tf","question":"Đánh giá một bảng quản lí mượn sách có các cột: SoPhieu, MaSach, TenSach, TenNguoiMuon, NgayMuon.\nd) Cần lưu trữ dữ liệu có tổ chức để hạn chế tối đa sự lặp lại này.","options":["Đúng","Sai"],"answer":0,"explanation":"Tách bảng giúp hạn chế lặp lại dữ liệu."},{"id":77,"type":"tf","question":"Cho bảng DIEM(MaHS, MaMon, DiemKT, DiemThi):\na) MaHS là tên một bản ghi trong bảng.","options":["Đúng","Sai"],"answer":1,"explanation":"MaHS là tên thuộc tính (cột), không phải bản ghi (hàng)."},{"id":78,"type":"tf","question":"Cho bảng DIEM(MaHS, MaMon, DiemKT, DiemThi):\nb) Mỗi hàng trong bảng DIEM chứa thông tin điểm của một học sinh đối với một môn học.","options":["Đúng","Sai"],"answer":0,"explanation":"Mỗi hàng ghi nhận điểm của một học sinh ở một môn."},{"id":79,"type":"tf","question":"Cho bảng DIEM(MaHS, MaMon, DiemKT, DiemThi):\nc) Cột DiemKT và DiemThi có miền giá trị là các số thực từ 0 đến 10.","options":["Đúng","Sai"],"answer":0,"explanation":"Điểm kiểm tra và thi nằm trong khoảng 0 đến 10."},{"id":80,"type":"tf","question":"Cho bảng DIEM(MaHS, MaMon, DiemKT, DiemThi):\nd) Cặp thuộc tính (MaHS, MaMon) có thể dùng làm khóa chính cho bảng DIEM.","options":["Đúng","Sai"],"answer":0,"explanation":"Bộ (MaHS, MaMon) định danh duy nhất điểm từng môn của HS."},{"id":81,"type":"tf","question":"Cho hai bảng: LOP(MaLop, TenLop) và HOCSINH(MaHS, HoTen, MaLop).\na) MaLop là khóa chính của bảng LOP.","options":["Đúng","Sai"],"answer":0,"explanation":"MaLop định danh cho từng lớp trong bảng LOP."},{"id":82,"type":"tf","question":"Cho hai bảng: LOP(MaLop, TenLop) và HOCSINH(MaHS, HoTen, MaLop).\nb) MaHS là khóa chính của bảng HOCSINH.","options":["Đúng","Sai"],"answer":0,"explanation":"MaHS là khóa chính bảng HOCSINH."},{"id":83,"type":"tf","question":"Cho hai bảng: LOP(MaLop, TenLop) và HOCSINH(MaHS, HoTen, MaLop).\nc) MaLop trong bảng HOCSINH đóng vai trò là khóa ngoài liên kết tới bảng LOP.","options":["Đúng","Sai"],"answer":0,"explanation":"MaLop ở HOCSINH là khóa ngoài tham chiếu tới LOP."},{"id":84,"type":"tf","question":"Cho hai bảng: LOP(MaLop, TenLop) và HOCSINH(MaHS, HoTen, MaLop).\nd) Một học sinh có thể có giá trị MaLop không tồn tại trong bảng LOP.","options":["Đúng","Sai"],"answer":1,"explanation":"Giá trị khóa ngoài bắt buộc phải tồn tại trong bảng tham chiếu."},{"id":85,"type":"tf","question":"Bảng SACH(MaSach, TenSach, MaTG, NamXB) liên kết với bảng TACGIA(MaTG, TenTG).\na) Việc tách riêng bảng TACGIA giúp nếu tác giả có nhiều sách thì chỉ cần lưu tên tác giả một lần.","options":["Đúng","Sai"],"answer":0,"explanation":"Tách bảng TACGIA tránh lặp lại thông tin tác giả nhiều lần."},{"id":86,"type":"tf","question":"Bảng SACH(MaSach, TenSach, MaTG, NamXB) liên kết với bảng TACGIA(MaTG, TenTG).\nb) MaTG trong bảng SACH là khóa chính của bảng SACH.","options":["Đúng","Sai"],"answer":1,"explanation":"Khóa chính bảng SACH là MaSach, MaTG là khóa ngoài."},{"id":87,"type":"tf","question":"Bảng SACH(MaSach, TenSach, MaTG, NamXB) liên kết với bảng TACGIA(MaTG, TenTG).\nc) MaTG trong bảng SACH là khóa ngoài tham chiếu đến MaTG của bảng TACGIA.","options":["Đúng","Sai"],"answer":0,"explanation":"MaTG ở SACH tham chiếu tới MaTG ở TACGIA."},{"id":88,"type":"tf","question":"Bảng SACH(MaSach, TenSach, MaTG, NamXB) liên kết với bảng TACGIA(MaTG, TenTG).\nd) Nếu muốn biết tên tác giả của một cuốn sách, ta dựa vào mối liên kết qua thuộc tính MaTG.","options":["Đúng","Sai"],"answer":0,"explanation":"Dùng thuộc tính liên kết MaTG để lấy tên tác giả."},{"id":89,"type":"short","question":"Em hãy giải thích vì sao việc tôn trọng quyền riêng tư cá nhân và tuân thủ quy tắc ứng xử trên mạng xã hội lại đặc biệt quan trọng đối với học sinh hiện nay?","options":[],"answer":"• Bảo vệ an toàn cá nhân: Tránh bị kẻ xấu lợi dụng thông tin để giả mạo, lừa đảo, quấy rối hoặc xâm hại đời tư.\n• Xây dựng môi trường mạng văn minh: Không phát tán tin giả, không xúc phạm người khác giúp cộng đồng mạng tích cực, lành mạnh hơn.\n• Giữ gìn uy tín và tương lai bản thân: Những phát ngôn, hình ảnh thiếu chuẩn mực có thể lưu lại lâu dài trên Internet và ảnh hưởng đến học tập, công việc sau này.","explanation":"Giải thích rõ vai trò của quyền riêng tư và văn hóa giao tiếp trên mạng xã hội."},{"id":90,"type":"short","question":"Nêu và giải thích ngắn gọn ý nghĩa của nguyên tắc ứng xử an toàn \"Chậm lại – Kiểm tra ngay – Dừng lại không gửi\" khi gặp các tình huống nghi ngờ lừa đảo trên Internet.","options":[],"answer":"• Chậm lại: Giữ bình tĩnh trước các tin nhắn khẩn cấp, đe dọa hoặc hứa hẹn trúng thưởng; không hành động vội vàng theo áp lực của kẻ gian.\n• Kiểm tra ngay: Xác minh lại thông tin qua kênh độc lập đáng tin cậy (gọi điện thoại trực tiếp cho người thân/bạn bè, liên hệ tổng đài chính thức của ngân hàng hoặc cơ quan chức năng).\n• Dừng lại không gửi: Tuyệt đối không chuyển tiền, không cung cấp mã OTP, mật khẩu, số CCCD hoặc thông tin tài khoản khi chưa xác thực chắc chắn.","explanation":"Nêu đúng 3 bước và giải thích ngắn gọn ý nghĩa từng bước."},{"id":91,"type":"short","question":"Hệ quản trị cơ sở dữ liệu (DBMS) là gì? Kể tên các nhóm chức năng chính của một hệ quản trị CSDL.","options":[],"answer":"• Khái niệm: Hệ quản trị cơ sở dữ liệu (DBMS) là bộ phần mềm chuyên dụng cung cấp phương thức để lưu trữ, cập nhật và truy xuất dữ liệu của CSDL, đảm bảo bảo mật và an toàn dữ liệu.\n• Các nhóm chức năng chính: (1) Định nghĩa dữ liệu; (2) Cập nhật và truy xuất dữ liệu (thao tác dữ liệu); (3) Bảo mật, an toàn CSDL.","explanation":"Nêu đúng khái niệm DBMS và kể đủ 3 nhóm chức năng chính."},{"id":92,"type":"short","question":"Nêu khái niệm hệ CSDL tập trung và hệ CSDL phân tán. Cho một ví dụ thực tế gần gũi cho mỗi loại mô hình trên.","options":[],"answer":"• Hệ CSDL tập trung: Toàn bộ dữ liệu được lưu trữ tại một máy tính hoặc một cụm máy chủ ở một địa điểm duy nhất. Ví dụ: Hệ thống quản lí bán hàng của một cửa hàng sách/tạp hóa địa phương hoặc thư viện một trường THPT.\n• Hệ CSDL phân tán: Dữ liệu được chia nhỏ và lưu trữ trên nhiều máy tính khác nhau kết nối qua mạng máy tính, nhưng người dùng vẫn khai thác như một CSDL thống nhất. Ví dụ: Hệ thống giao dịch của một ngân hàng thương mại có nhiều chi nhánh.","explanation":"Đúng khái niệm CSDL tập trung, CSDL phân tán và đưa ví dụ thực tế phù hợp."},{"id":93,"type":"short","question":"Kể tên 4 hệ quản trị CSDL phổ biến hiện nay. Trình bày ngắn gọn vai trò của chức năng bảo mật và sao lưu dự phòng dữ liệu trong hệ QTCSDL.","options":[],"answer":"• 4 hệ QTCSDL phổ biến: Oracle, MySQL, SQL Server, PostgreSQL (hoặc DB2, SQLite, Microsoft Access).\n• Vai trò: Bảo mật giúp kiểm soát quyền truy cập, chỉ cho phép người có thẩm quyền xem/sửa dữ liệu; sao lưu dự phòng (backup) giúp đề phòng sự cố và khôi phục dữ liệu khi bị mất hoặc hỏng.","explanation":"Kể đúng tên 4 DBMS và nêu rõ vai trò bảo mật, sao lưu dự phòng."},{"id":94,"type":"short","question":"Một câu lạc bộ Tin học của trường muốn quản lí danh sách thành viên tham gia. Em hãy xác định đối tượng cần quản lí và đề xuất cấu trúc bảng dữ liệu gồm ít nhất 5 thuộc tính phù hợp (có ghi rõ kiểu dữ liệu dự kiến).","options":[],"answer":"• Đối tượng cần quản lí: Thành viên câu lạc bộ Tin học.\n• Cấu trúc bảng THANHVIEN: MaTV (Văn bản, khóa chính); HoTen (Văn bản); NgaySinh (Ngày/tháng/năm); Lop (Văn bản); SDT (Văn bản); BanChuyenMon (Văn bản).","explanation":"Xác định đúng đối tượng và thiết kế bảng từ 5 thuộc tính trở lên kèm kiểu dữ liệu."},{"id":95,"type":"short","question":"Để quản lí việc mượn trả sách tại thư viện trường THPT, người ta xây dựng 3 bảng dữ liệu sau: HOCSINH(MaHS, HoTen, Lop, SDT); SACH(MaSach, TenSach, TacGia, NamXB); PHIEUMUON(SoPhieu, MaHS, MaSach, NgayMuon, NgayTra). Em hãy xác định khóa chính của mỗi bảng và chỉ ra các khóa ngoài để thiết lập mối liên kết giữa các bảng trên.","options":[],"answer":"• Khóa chính (Primary Key): Bảng HOCSINH: MaHS; Bảng SACH: MaSach; Bảng PHIEUMUON: SoPhieu.\n• Khóa ngoài (Foreign Key): MaHS trong bảng PHIEUMUON tham chiếu đến MaHS của bảng HOCSINH; MaSach trong bảng PHIEUMUON tham chiếu đến MaSach của bảng SACH.","explanation":"Xác định đúng toàn bộ khóa chính và khóa ngoài liên kết giữa 3 bảng."},{"id":96,"type":"short","question":"Một cửa hàng bán lẻ nông sản tại địa phương cần quản lí thông tin Khách hàng, Mặt hàng và Hóa đơn mua hàng. Dựa trên 3 đối tượng đó, em hãy đề xuất cấu trúc 3 bảng tương ứng (tên bảng và các thuộc tính đơn giản), chỉ rõ khóa chính và khóa ngoài liên kết giữa các bảng.","options":[],"answer":"• KHACHHANG(MaKH, HoTen, SDT, DiaChi) — Khóa chính: MaKH.\n• MATHANG(MaMH, TenMH, DonViTinh, DonGia) — Khóa chính: MaMH.\n• HOADON(SoHD, NgayLap, MaKH, MaMH, SoLuong) — Khóa chính: SoHD. Khóa ngoài: MaKH tham chiếu đến KHACHHANG(MaKH); MaMH tham chiếu đến MATHANG(MaMH).","explanation":"Thiết kế đủ 3 bảng hợp lí, đúng khóa chính và khóa ngoài liên kết."}]};
+let activeQuestions = [];
+let userAnswers = {};
+let flags = {};
+let timerInt = null;
+let remainSec = 0;
+let submitted = false;
+let tabSwitches = 0;
+const letters = ['A','B','C','D','E','F'];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function initIntro() {
+  document.getElementById('hdrTitle').textContent = CFG.title;
+  document.getElementById('introTitle').textContent = CFG.title;
+  const infoText = CFG.questions.length + ' câu hỏi' + (CFG.duration > 0 ? ' · ' + CFG.duration + ' phút' : ' · Không giới hạn thời gian');
+  document.getElementById('hdrMeta').textContent = infoText;
+  document.getElementById('introInfo').textContent = infoText;
+  if (!CFG.requireInfo) document.getElementById('studentFields').classList.add('hidden');
+}
+
+function prepareQuestions() {
+  let qs = CFG.questions.map((q, i) => {
+    const item = { ...q, origIdx: i, options: Array.isArray(q.options) ? q.options.slice() : [] };
+    if (CFG.shuffleA && item.type === 'mcq' && item.options.length > 1) {
+      const correctVal = item.options[Number(item.answer)];
+      const tagged = item.options.map((text, idx) => ({ text, isCorrect: idx === Number(item.answer) }));
+      const sh = shuffle(tagged);
+      item.options = sh.map(x => x.text);
+      item.answer = sh.findIndex(x => x.isCorrect);
+      if (item.answer < 0) item.answer = item.options.indexOf(correctVal);
+    }
+    return item;
+  });
+  if (CFG.shuffleQ) qs = shuffle(qs);
+  activeQuestions = qs;
+  userAnswers = {};
+  flags = {};
+  submitted = false;
+  tabSwitches = 0;
+}
+
+function startExam() {
+  if (CFG.requireInfo && !document.getElementById('studentName').value.trim()) {
+    document.getElementById('studentName').focus();
+    document.getElementById('studentName').style.borderColor = '#ef4444';
+    return;
+  }
+  prepareQuestions();
+  document.getElementById('introView').classList.add('hidden');
+  document.getElementById('resultView').classList.add('hidden');
+  document.getElementById('examView').classList.remove('hidden');
+  document.getElementById('btnSubmitTop').classList.remove('hidden');
+  document.getElementById('cheatBanner').classList.add('hidden');
+  renderQuestions();
+  renderNav();
+  updateProgress();
+  if (CFG.duration > 0) {
+    remainSec = CFG.duration * 60;
+    document.getElementById('timerBadge').classList.remove('hidden');
+    updateTimerText();
+    clearInterval(timerInt);
+    timerInt = setInterval(() => {
+      remainSec--;
+      updateTimerText();
+      if (remainSec <= 0) { clearInterval(timerInt); submitExam(); }
+    }, 1000);
+  }
+}
+
+function updateTimerText() {
+  const m = Math.floor(Math.max(0, remainSec) / 60);
+  const s = Math.max(0, remainSec) % 60;
+  document.getElementById('timerBadge').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function renderNav() {
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML = activeQuestions.map((q, i) => {
+    const done = userAnswers[i] !== undefined && String(userAnswers[i]).trim() !== '';
+    const cls = flags[i] ? 'flag' : (done ? 'done' : '');
+    return '<button type="button" class="nav-btn ' + cls + '" onclick="document.getElementById(\'q_' + i + '\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">' + (i + 1) + '</button>';
+  }).join('');
+}
+
+function updateProgress() {
+  const total = activeQuestions.length || 1;
+  const done = activeQuestions.filter((_, i) => userAnswers[i] !== undefined && String(userAnswers[i]).trim() !== '').length;
+  document.getElementById('progressBar').style.width = Math.round((done / total) * 100) + '%';
+}
+
+function renderQuestions() {
+  const wrap = document.getElementById('questionsWrap');
+  wrap.innerHTML = activeQuestions.map((q, i) => {
+    let body = '';
+    if (q.type === 'short') {
+      const val = userAnswers[i] ?? '';
+      body = '<input class="input" data-si="' + i + '" type="text" placeholder="Nhập đáp án của bạn..." value="' + esc(val) + '">';
+    } else {
+      body = q.options.map((opt, oi) => {
+        const sel = userAnswers[i] === oi ? 'selected' : '';
+        return '<div class="opt ' + sel + '" data-qi="' + i + '" data-oi="' + oi + '"><span class="opt-letter">' + (letters[oi] || oi+1) + '</span><span>' + esc(opt) + '</span></div>';
+      }).join('');
+    }
+    return '<div class="card" id="q_' + i + '"><div class="q-head"><span class="q-num">Câu ' + (i+1) + '</span><button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" data-flag="' + i + '">' + (flags[i] ? 'Đã đánh dấu' : 'Đánh dấu') + '</button></div><div class="q-text">' + esc(q.question) + '</div>' + body + '</div>';
+  }).join('');
+
+  wrap.querySelectorAll('.opt').forEach(el => {
+    el.addEventListener('click', () => {
+      if (submitted) return;
+      const qi = Number(el.dataset.qi), oi = Number(el.dataset.oi);
+      userAnswers[qi] = oi;
+      wrap.querySelectorAll('.opt[data-qi="' + qi + '"]').forEach(o => o.classList.toggle('selected', Number(o.dataset.oi) === oi));
+      renderNav(); updateProgress();
+    });
+  });
+  wrap.querySelectorAll('input[data-si]').forEach(el => {
+    el.addEventListener('input', () => {
+      userAnswers[Number(el.dataset.si)] = el.value;
+      renderNav(); updateProgress();
+    });
+  });
+  wrap.querySelectorAll('button[data-flag]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.flag);
+      flags[i] = !flags[i];
+      btn.textContent = flags[i] ? 'Đã đánh dấu' : 'Đánh dấu';
+      renderNav();
+    });
+  });
+}
+
+function submitExam() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInt);
+  document.getElementById('btnSubmitTop').classList.add('hidden');
+  document.getElementById('timerBadge').classList.add('hidden');
+  document.getElementById('examView').classList.add('hidden');
+  document.getElementById('resultView').classList.remove('hidden');
+
+  let correct = 0, wrong = 0, skip = 0;
+  const reviewHtml = activeQuestions.map((q, i) => {
+    const ua = userAnswers[i];
+    const hasAns = ua !== undefined && String(ua).trim() !== '';
+    let isRight = false;
+    if (!hasAns) { skip++; }
+    else if (q.type === 'short') {
+      isRight = String(ua).trim().toLowerCase() === String(q.answer).trim().toLowerCase();
+      if (isRight) correct++; else wrong++;
+    } else {
+      isRight = Number(ua) === Number(q.answer);
+      if (isRight) correct++; else wrong++;
+    }
+
+    let body = '';
+    if (q.type === 'short') {
+      body = '<div style="font-size:13px;">Bạn trả lời: <strong>' + esc(hasAns ? ua : '(Bỏ trống)') + '</strong> · Đáp án đúng: <strong style="color:#059669;">' + esc(q.answer) + '</strong></div>';
+    } else {
+      body = q.options.map((opt, oi) => {
+        let cls = '';
+        if (oi === Number(q.answer)) cls = 'correct';
+        else if (hasAns && Number(ua) === oi && !isRight) cls = 'wrong';
+        return '<div class="opt ' + cls + '" style="cursor:default;"><span class="opt-letter">' + (letters[oi] || oi+1) + '</span><span>' + esc(opt) + '</span></div>';
+      }).join('');
+    }
+    const exp = (CFG.showExplain && q.explanation) ? '<div class="explain"><strong>Lời giải:</strong> ' + esc(q.explanation) + '</div>' : '';
+    const status = !hasAns ? '<span style="color:#64748b;font-size:12px;font-weight:700;">Chưa làm</span>' : (isRight ? '<span style="color:#059669;font-size:12px;font-weight:700;">Đúng</span>' : '<span style="color:#dc2626;font-size:12px;font-weight:700;">Sai</span>');
+    return '<div class="card"><div class="q-head"><span class="q-num">Câu ' + (i+1) + '</span>' + status + '</div><div class="q-text">' + esc(q.question) + '</div>' + body + exp + '</div>';
+  }).join('');
+
+  const score = activeQuestions.length ? ((correct / activeQuestions.length) * 10).toFixed(2).replace(/.00$/, '') : '0';
+  const sName = document.getElementById('studentName').value.trim();
+  const sClass = document.getElementById('studentClass').value.trim();
+  document.getElementById('resultStudent').textContent = (sName || sClass) ? (sName + (sClass ? ' - Lớp ' + sClass : '')) : 'Kết quả bài làm';
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkip').textContent = skip;
+  document.getElementById('reviewWrap').innerHTML = reviewHtml;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (CFG.antiCheat && document.hidden && !submitted && !document.getElementById('examView').classList.contains('hidden')) {
+    tabSwitches++;
+    const b = document.getElementById('cheatBanner');
+    b.classList.remove('hidden');
+    b.textContent = 'Cảnh báo: Phát hiện bạn rời khỏi trang làm bài (' + tabSwitches + ' lần).';
+  }
+});
+
+document.getElementById('btnStart').addEventListener('click', startExam);
+document.getElementById('btnSubmitTop').addEventListener('click', submitExam);
+document.getElementById('btnSubmitBottom').addEventListener('click', submitExam);
+document.getElementById('btnRetry').addEventListener('click', startExam);
+initIntro();
+</script>
+</body>
+</html>
